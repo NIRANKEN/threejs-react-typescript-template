@@ -1,6 +1,6 @@
 import { useTexture } from "@react-three/drei";
 import { MeshProps } from "@react-three/fiber";
-import { useEffect } from "react";
+import { useMemo } from "react";
 import { RepeatWrapping, SRGBColorSpace } from "three";
 
 function SampleBoxMesh(props: MeshProps) {
@@ -8,7 +8,8 @@ function SampleBoxMesh(props: MeshProps) {
     "textures/brick_diffuse.jpg",
     "textures/brick_bump.jpg",
   ]);
-  useEffect(() => {
+  
+  useMemo(() => {
     [mapTexture, bumpMapTexture].forEach((texture) => {
       texture.wrapS = texture.wrapT = RepeatWrapping;
       texture.anisotropy = 4;

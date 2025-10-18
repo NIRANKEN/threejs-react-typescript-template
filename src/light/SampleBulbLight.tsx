@@ -4,7 +4,7 @@ import { PointLight } from "three";
 
 function SampleBulbLight() {
   const ref = useRef<PointLight>(null);
-  useFrame((state, delta) => {
+  useFrame(() => {
     if (!ref.current) {
       return;
     }

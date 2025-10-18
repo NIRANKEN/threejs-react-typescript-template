@@ -1,5 +1,5 @@
 import { useTexture } from "@react-three/drei";
-import { useEffect } from "react";
+import { useMemo } from "react";
 import { RepeatWrapping, SRGBColorSpace } from "three";
 
 function SampleFloorMesh() {
@@ -9,7 +9,7 @@ function SampleFloorMesh() {
     "textures/hardwood2_roughness.jpg",
   ]);
 
-  useEffect(() => {
+  useMemo(() => {
     [mapTexture, bumpMapTexture, roughnessMapTexture].forEach((texture) => {
       texture.wrapS = texture.wrapT = RepeatWrapping;
       texture.anisotropy = 4;
